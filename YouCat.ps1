@@ -1,4 +1,14 @@
 ﻿Add-Type -AssemblyName System.Windows.Forms,System.Drawing
+if (!('YouCatShellIdentity' -as [type])) {
+    Add-Type -TypeDefinition @"
+using System.Runtime.InteropServices;
+public static class YouCatShellIdentity {
+    [DllImport("shell32.dll", CharSet = CharSet.Unicode)]
+    public static extern int SetCurrentProcessExplicitAppUserModelID(string appId);
+}
+"@
+}
+[void][YouCatShellIdentity]::SetCurrentProcessExplicitAppUserModelID('Siurblys26.YouCat')
 [Windows.Forms.Application]::EnableVisualStyles()
 $settingsFile = Join-Path $PSScriptRoot 'settings.json'
 $legacySettings = Join-Path ([Environment]::GetFolderPath('LocalApplicationData')) 'MYT\settings.json'
@@ -57,7 +67,6 @@ $cookies = Add-Control CheckBox (Get-UiText 'Firefox prisijungimas (YouTube Prem
 $preferAv2 = Add-Control CheckBox (Get-UiText 'Rinktis AV2, jei yra' 'Prefer AV2') 420 81 155 30
 $playlist = Add-Control CheckBox (Get-UiText 'Visas grojaraštis' 'Entire playlist') 582 81 138 30
 $originalAudio = Add-Control CheckBox (Get-UiText 'Auto: tik originalus garsas' 'Auto: original audio only') 723 81 197 30
-$originalAudio.Checked = $true
 $hint = Add-Control Label (Get-UiText 'Viešą 4K įrašą galima atsisiųsti be naršyklės ir prisijungimo, jei yra 4K formatas.' 'Public 4K videos can be downloaded without signing in if a 4K format is available.') 20 111 700 22
 $hint.ForeColor = [Drawing.Color]::DimGray
 $formatLabel = Add-Control Label (Get-UiText 'Formatas' 'Format') 616 155 96 21
