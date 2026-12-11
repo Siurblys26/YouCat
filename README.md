@@ -5,7 +5,7 @@ YouCat is a Windows video and audio downloader with English and Lithuanian inter
 ## Run on Windows
 
 1. Download and extract the project ZIP.
-2. Run `Launch YouCat.cmd`.
+2. Run `YouCat.lnk`. Keep the shortcut, `YouCat.exe` and the other files together in the extracted folder. You can also run `Launch YouCat.cmd`.
 3. Install missing tools using the buttons at the bottom of the window. YouCat uses WinGet to install yt-dlp, FFmpeg and Deno. Firefox is optional for browser sign-in.
 4. Paste a URL, click **Find formats**, pick a format, and click **Download**.
 
